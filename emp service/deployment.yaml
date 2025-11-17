@@ -23,6 +23,17 @@ spec:
                 - employee
       containers:
         - name: employee-service
-          image: employee:v1
+          image: employee:latest
           ports:
             - containerPort: 9001
+          env:
+            - name: DB_HOST
+              value: "postgres"
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_USER
+              value: "admin"
+            - name: DB_PASSWORD
+              value: "admin123"
+            - name: DB_NAME
+              value: "employee_db"
